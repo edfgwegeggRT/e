@@ -73,7 +73,12 @@ function sendRecord(test, locationSource) {
       locationSource
     }),
     keepalive: true
-  }).catch(() => {});
+  }).then(async response => {
+    if (!response.ok) {
+      const detail = await response.json().catch(() => ({}));
+      console.warn('PingDrop server save failed:', response.status, detail.error || '');
+    }
+  }).catch(error => console.warn('PingDrop server save failed:', error));
 }
 
 function run(city,automatic=false,locationSource='manual') {
@@ -81,6 +86,7 @@ function run(city,automatic=false,locationSource='manual') {
   const test = {name:city[0],time:new Date().toISOString(),values:estimate(city)};
   tests.unshift(test);
   persist();
+  sendRecord(test, locationSource);
   render(test);
   if (automatic) el('message').textContent = 'Using the closest listed city.';
   if (volatile) el('message').textContent = 'History is temporary. Export it before closing this page.';
