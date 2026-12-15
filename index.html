@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040e29">
+  <meta name="description" content="Compare rough Fortnite ping estimates by city. A free independent fan tool with local history and CSV export.">
+  <title>PingDrop — Fortnite Ping Checker</title>
+  <link rel="icon" href="assets/signal.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/cities.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l5 2.5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.8 9a3.2 3 0 1 1 4.9 2.5Q12 12.4 12 14M12 17h.01"/></symbol>
+    <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 23S3.5 14.4 3.5 9.5a8.5 8.5 0 1 1 17 0C20.5 14.4 12 23 12 23Zm0-10a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2" fill="currentColor" stroke="none"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M3 8.5h18M3 15.5h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  </svg>
+  <header><div class="bar wrap">
+    <div class="brand"><img src="assets/signal.svg" alt="">PINGDROP</div>
+    <nav aria-label="Tools">
+      <button id="history" aria-label="Test history"><svg><use href="#clock"/></svg><span>Test history</span></button>
+      <button id="about" aria-label="How it works"><svg><use href="#help"/></svg><span>How it works</span></button>
+    </nav>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <h1>Fortnite <span>Ping Checker</span></h1>
+        <p class="intro">Estimate your ping across 8 Fortnite server areas.</p>
+        <div class="actions">
+          <button id="detect" class="primary"><svg><use href="#locate"/></svg><span>Use my location</span></button>
+          <button id="choose" class="secondary"><svg><use href="#pin"/></svg>Choose city</button>
+        </div>
+        <p class="privacy"><svg><use href="#lock"/></svg>Test history saves locally; anonymous test records may also be stored privately on the server.</p>
+        <p id="message" role="status"></p>
+      </div>
+    </section>
+    <section class="regions wrap" aria-labelledby="regions-heading">
+      <div class="section-title">
+        <h2 id="regions-heading">Server regions</h2>
+        <span class="area"><svg><use href="#world"/></svg><span id="place">8 areas</span></span>
+      </div>
+      <ul id="results"></ul>
+      <p id="summary" role="status"></p>
+    </section>
+  </main>
+  <footer>Independent fan tool. Not affiliated with Epic Games.</footer>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="dialog-title"><h2 id="picker-title">Choose city</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <label class="search"><svg><use href="#search"/></svg><input type="search" id="query" autofocus placeholder="Search by city or country" aria-label="Search by city or country" autocomplete="off" maxlength="85"></label>
+    <div id="options"></div>
+    <p class="hint">If your city isn’t listed, choose a nearby one.</p>
+  </dialog>
+  <dialog id="records" aria-labelledby="records-title">
+    <div class="dialog-title"><h2 id="records-title">Test history</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <p id="history-note"></p>
+    <div id="saved"></div>
+    <div class="controls"><button class="primary" id="export"><svg><use href="#download"/></svg>Export CSV</button><button id="clear">Clear history</button></div>
+    <div id="confirm" hidden><p>Delete all tests from this browser?</p><div class="controls"><button id="delete">Delete all</button><button id="cancel">Cancel</button></div></div>
+    <p id="storage-error" role="status"></p>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="dialog-title"><h2 id="info-title">How it works</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+    <h3>What does the number mean?</h3>
+    <p>Lower is better. PingDrop estimates round-trip time in milliseconds using the distance from a city to the closest modeled server in each area. It assumes 12 ms of overhead plus 14 ms per 1,000 km.</p>
+    <p>These are estimates. Your connection, network routing and match assignment can change your actual ping. Check Matchmaking Region in Fortnite’s Game settings for a live comparison.</p>
+    <h3>Why eight areas?</h3>
+    <p>We split North America into West, Central and East for comparison. Fortnite can group them under one matchmaking region. Server locations are approximate.</p>
+    <h3>What gets saved?</h3>
+    <p>With permission, this page finds the closest listed city on your device. The browser keeps a local history. When a test is run, the server may also store the city, timestamp, region/country and estimates in private storage. Raw IP addresses are not stored by this app. Anyone using this browser profile can see them. You can export or clear them under Test history.</p>
+    <p class="hint"><a href="https://www.epicgames.com/help/c-34254770/c-38015632/a22355516" target="_blank" rel="noopener noreferrer">Epic’s subregion guide</a> · City data from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), filtered and rounded.</p>
+  </dialog>
+</body>
+</html>
