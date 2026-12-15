@@ -40,7 +40,6 @@
           <button id="detect" class="primary"><svg><use href="#locate"/></svg><span>Use my location</span></button>
           <button id="choose" class="secondary"><svg><use href="#pin"/></svg>Choose city</button>
         </div>
-        <p class="privacy"><svg><use href="#lock"/></svg>Test history saves locally; anonymous test records may also be stored privately on the server.</p>
         <p id="message" role="status"></p>
       </div>
     </section>
@@ -61,15 +60,12 @@
     <p class="hint">If your city isn’t listed, choose a nearby one.</p>
   </dialog>
   <dialog id="records" aria-labelledby="records-title">
-    <div class="dialog-title"><h2 id="records-title">Test history</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
-    <p id="history-note"></p>
     <div id="saved"></div>
     <div class="controls"><button class="primary" id="export"><svg><use href="#download"/></svg>Export CSV</button><button id="clear">Clear history</button></div>
     <div id="confirm" hidden><p>Delete all tests from this browser?</p><div class="controls"><button id="delete">Delete all</button><button id="cancel">Cancel</button></div></div>
     <p id="storage-error" role="status"></p>
   </dialog>
   <dialog id="info" aria-labelledby="info-title">
-    <div class="dialog-title"><h2 id="info-title">How it works</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
     <h3>What does the number mean?</h3>
     <p>Lower is better. PingDrop estimates round-trip time in milliseconds using the distance from a city to the closest modeled server in each area. It assumes 12 ms of overhead plus 14 ms per 1,000 km.</p>
     <p>These are estimates. Your connection, network routing and match assignment can change your actual ping. Check Matchmaking Region in Fortnite’s Game settings for a live comparison.</p>
